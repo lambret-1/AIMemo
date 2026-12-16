@@ -83,9 +83,10 @@ struct SettingsPage: View {
                 backendDescription: viewModel.syncBackendDescription,
                 pendingCount: viewModel.pendingChangeCount,
                 style: .detailed,
-                onSync: viewModel.isSyncEnabled ? {
+                onSync: {
+                    guard viewModel.isSyncEnabled else { return }
                     Task { await viewModel.synchronize() }
-                } : nil
+                }
             )
             if let lastSyncedAt = viewModel.lastSyncedAt {
                 Text("上次同步：\(DateFormatting.relativeString(for: lastSyncedAt))")

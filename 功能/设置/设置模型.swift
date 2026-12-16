@@ -96,6 +96,7 @@ final class SettingsViewModel {
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
+            infoMessage = nil
         }
     }
 
@@ -112,6 +113,7 @@ final class SettingsViewModel {
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
+            infoMessage = nil
         }
     }
 

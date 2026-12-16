@@ -78,12 +78,14 @@ final class VoiceRecorderModel {
 
         var recorderError: NSError?
         guard let recorder = AVAudioRecorder(url: fileURL, settings: settings, error: &recorderError) else {
+            removeFile(at: fileURL)
             deactivateSession()
             errorMessage = recorderError?.localizedDescription ?? "录音器创建失败"
             return
         }
         recorder.prepareToRecord()
         guard recorder.record() else {
+            removeFile(at: fileURL)
             deactivateSession()
             errorMessage = "录音未能启动，请稍后重试"
             return
@@ -188,7 +190,7 @@ final class VoiceRecorderModel {
         do {
             try FileManager.default.removeItem(at: url)
         } catch {
-            // 临时文件清理失败不阻断转写流程；错误不向用户呈现。
+            AppLog.error(error, context: "清理录音临时文件失败")
         }
     }
 }

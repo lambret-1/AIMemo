@@ -75,6 +75,92 @@ protocol SpeechTranscriptionServiceProtocol: AnyObject {
 
 /// 端侧语音转写服务：优先 iOS 26 SpeechAnalyzer，降级 SFSpeechRecognizer 端侧识别；
 /// 不请求网络，不使用第三方依赖。
+/// 识别任务的线程安全协调器：保证 continuation 仅恢复一次，并把协程取消传导到底层识别任务。
+private final class SpeechRecognitionGate: @unchecked Sendable {
+
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<String, Error>?
+    private var recognitionTask: SFSpeechRecognitionTask?
+    private var isCancelled = false
+    private var isFinished = false
+
+    func attach(_ continuation: CheckedContinuation<String, Error>) {
+        lock.lock()
+        if isFinished {
+            lock.unlock()
+            continuation.resume(throwing: CancellationError())
+            return
+        }
+        self.continuation = continuation
+        let cancelledBeforeAttach = isCancelled
+        lock.unlock()
+        if cancelledBeforeAttach {
+            cancel()
+        }
+    }
+
+    func setTask(_ task: SFSpeechRecognitionTask) {
+        lock.lock()
+        let shouldCancel = isCancelled || isFinished
+        if !shouldCancel {
+            recognitionTask = task
+        }
+        lock.unlock()
+        if shouldCancel {
+            task.cancel()
+        }
+    }
+
+    func cancel() {
+        lock.lock()
+        isCancelled = true
+        let pendingTask = recognitionTask
+        lock.unlock()
+        pendingTask?.cancel()
+        finish(with: .failure(CancellationError()))
+    }
+
+    func handle(result: SFSpeechRecognitionResult?, error: Error?) {
+        if let error = error {
+            let nsError = error as NSError
+            if nsError.domain == "kLSRErrorDomain" && nsError.code == 301 {
+                finish(with: .failure(CancellationError()))
+            } else {
+                finish(with: .failure(
+                    SpeechTranscriptionError.transcriptionFailed(error.localizedDescription)
+                ))
+            }
+            return
+        }
+        guard let result = result else {
+            finish(with: .failure(
+                SpeechTranscriptionError.transcriptionFailed("未识别到语音内容")
+            ))
+            return
+        }
+        finish(with: .success(result.bestTranscription.formattedString))
+    }
+
+    private func finish(with result: Result<String, Error>) {
+        lock.lock()
+        guard !isFinished else {
+            lock.unlock()
+            return
+        }
+        isFinished = true
+        let pendingContinuation = continuation
+        continuation = nil
+        let pendingTask = recognitionTask
+        recognitionTask = nil
+        lock.unlock()
+
+        if case .failure = result {
+            pendingTask?.cancel()
+        }
+        pendingContinuation?.resume(with: result)
+    }
+}
+
 @Observable
 @MainActor
 final class SpeechTranscriptionService: SpeechTranscriptionServiceProtocol {
@@ -240,39 +326,18 @@ final class SpeechTranscriptionService: SpeechTranscriptionServiceProtocol {
         request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = false
 
-        let lock = NSLock()
-        var resumed = false
-        var task: SFSpeechRecognitionTask?
-
-        let recognizedText = try await withCheckedThrowingContinuation { continuation in
-            task = recognizer.recognitionTask(with: request) { result, error in
-                lock.lock()
-                defer {
-                    lock.unlock()
+        let gate = SpeechRecognitionGate()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                gate.attach(continuation)
+                let recognitionTask = recognizer.recognitionTask(with: request) { result, error in
+                    gate.handle(result: result, error: error)
                 }
-                guard !resumed else {
-                    return
-                }
-                if let error = error {
-                    resumed = true
-                    continuation.resume(
-                        throwing: SpeechTranscriptionError.transcriptionFailed(error.localizedDescription)
-                    )
-                    return
-                }
-                guard let result = result else {
-                    resumed = true
-                    continuation.resume(
-                        throwing: SpeechTranscriptionError.transcriptionFailed("未识别到语音内容")
-                    )
-                    return
-                }
-                resumed = true
-                continuation.resume(returning: result.bestTranscription.formattedString)
+                gate.setTask(recognitionTask)
             }
+        } onCancel: {
+            gate.cancel()
         }
-        _ = task
-        return recognizedText
     }
 
     // MARK: - SpeechAnalyzer 端侧识别（仅 Swift 6.2 + iOS 26+ 编译进入）
