@@ -62,7 +62,7 @@ final class VoiceRecorderModel {
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playAndRecord, mode: .default)
-            try session.activate(options: [])
+            try session.setActive(true)
         } catch {
             errorMessage = "无法激活录音会话：\(error.localizedDescription)"
             return
@@ -76,11 +76,13 @@ final class VoiceRecorderModel {
             AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
         ]
 
-        var recorderError: NSError?
-        guard let recorder = AVAudioRecorder(url: fileURL, settings: settings, error: &recorderError) else {
+        let recorder: AVAudioRecorder
+        do {
+            recorder = try AVAudioRecorder(url: fileURL, settings: settings)
+        } catch {
             removeFile(at: fileURL)
             deactivateSession()
-            errorMessage = recorderError?.localizedDescription ?? "录音器创建失败"
+            errorMessage = "录音器创建失败：\(error.localizedDescription)"
             return
         }
         recorder.prepareToRecord()
@@ -177,7 +179,7 @@ final class VoiceRecorderModel {
 
     private func deactivateSession() {
         do {
-            try AVAudioSession.sharedInstance().deactivate(options: [])
+            try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         } catch {
             if errorMessage == nil {
                 errorMessage = "录音会话停用失败：\(error.localizedDescription)"
