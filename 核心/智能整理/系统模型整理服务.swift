@@ -11,8 +11,8 @@ final class SystemModelOrganizeService: SmartOrganizeServiceProtocol {
     /// 规则化兜底服务，任何降级路径均复用同一确定性实现。
     private let fallback: BasicOrganizeService
 
-    init(fallback: BasicOrganizeService = BasicOrganizeService()) {
-        self.fallback = fallback
+    init(fallback: BasicOrganizeService? = nil) {
+        self.fallback = fallback ?? BasicOrganizeService()
     }
 
     /// 当前设备是否满足系统端侧模型条件：编译期存在 FoundationModels 且 iOS 26+ 且模型可用性为 available。

@@ -76,13 +76,15 @@ final class CloudSyncService: SyncServiceProtocol {
         return enabled && hasToken
     }
 
-    init(localService: LocalSyncService = LocalSyncService(),
-         cloudKitEnabled: Bool = CloudSyncService.defaultCloudKitEnabled,
+    init(localService: LocalSyncService? = nil,
+         cloudKitEnabled: Bool? = nil,
          containerIdentifier: String? = nil) {
-        self.localService = localService
+        let resolvedLocalService = localService ?? LocalSyncService()
+        let resolvedCloudKitEnabled = cloudKitEnabled ?? CloudSyncService.defaultCloudKitEnabled
+        self.localService = resolvedLocalService
 
         let hasToken = FileManager.default.ubiquityIdentityToken != nil
-        if cloudKitEnabled && hasToken {
+        if resolvedCloudKitEnabled && hasToken {
             let resolvedContainer: CKContainer
             if let identifier = containerIdentifier, !identifier.isEmpty {
                 resolvedContainer = CKContainer(identifier: identifier)
@@ -93,16 +95,16 @@ final class CloudSyncService: SyncServiceProtocol {
             self.backendState = .cloudKitAvailable
         } else {
             self.container = nil
-            if !cloudKitEnabled {
+            if !resolvedCloudKitEnabled {
                 self.backendState = .localFallback("未签名或未启用 iCloud，已使用本地同步")
             } else {
                 self.backendState = .localFallback("未检测到 iCloud 登录，已使用本地同步")
             }
         }
 
-        self.status = localService.status
-        self.lastSyncedAt = localService.lastSyncedAt
-        self.pendingChangeCount = localService.pendingChangeCount
+        self.status = resolvedLocalService.status
+        self.lastSyncedAt = resolvedLocalService.lastSyncedAt
+        self.pendingChangeCount = resolvedLocalService.pendingChangeCount
     }
 
     /// 后端状态的中文说明，供设置页与状态视图展示。
