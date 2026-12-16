@@ -1,0 +1,178 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Static Guards & SwiftLint
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Static source guards
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+          root = Path('.')
+          files = [
+              '核心/数据模型/备忘录.swift', '核心/数据模型/待办事项.swift',
+              '核心/数据模型/标签.swift', '核心/数据模型/附件.swift',
+              '核心/设计系统/设计令牌.swift', '核心/设计系统/通用组件.swift',
+              '核心/数据存储/数据容器.swift', '核心/数据存储/备忘录仓库.swift',
+              '核心/云同步/同步协议.swift', '核心/云同步/本地同步服务.swift',
+              '核心/智能整理/智能整理协议.swift', '核心/智能整理/基础整理服务.swift',
+              '核心/智能整理/能力检测.swift', '核心/工具/日期格式化.swift',
+              '应用源码/构建配置.swift', '应用源码/路由.swift',
+              '应用源码/依赖容器.swift', '应用源码/应用入口.swift',
+              '功能/备忘录列表/备忘录列表模型.swift', '功能/备忘录列表/备忘录列表页.swift',
+              '功能/备忘录列表/备忘录卡片.swift', '功能/备忘录编辑/备忘录编辑模型.swift',
+              '功能/备忘录编辑/备忘录编辑页.swift', '功能/备忘录详情/备忘录详情页.swift',
+          ]
+          errors = []
+          for rel in files:
+              p = root / rel
+              if not p.exists() or p.stat().st_size == 0:
+                  errors.append(f'missing or empty: {rel}')
+                  continue
+              text = p.read_text(encoding='utf-8')
+              for pattern, name in [(r'\bTODO\b', 'TODO'), (r'\bFIXME\b', 'FIXME'),
+                                    (r'fatalError\s*\(', 'fatalError'),
+                                    (r'\btry!', 'try!'), (r'\bas!', 'as!')]:
+                  if re.search(pattern, text):
+                      errors.append(f'{name} found in: {rel}')
+          if errors:
+              print('\n'.join(errors))
+              sys.exit(1)
+          print(f'OK: {len(files)} core files non-empty, no forbidden placeholders.')
+          PY
+
+      - name: Install SwiftLint if needed
+        run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint
+          fi
+          swiftlint version
+
+      - name: SwiftLint
+        run: swiftlint lint --no-cache --reporter github-logger
+
+  build-test:
+    name: Simulator Build & Unit Tests
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select available iPhone simulator
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          def version_key(item):
+              runtime = item[0]
+              parts = runtime.split(".")[-1].split("-")
+              return tuple(int(x) for x in parts if x.isdigit())
+          for runtime, devices in sorted(data["devices"].items(), key=version_key, reverse=True):
+              for device in devices:
+                  if device.get("isAvailable") and device.get("name", "").startswith("iPhone"):
+                      print(device["udid"])
+                      raise SystemExit(0)
+          raise SystemExit("No available iPhone simulator")
+          ')
+          echo "SIMULATOR_UDID=$UDID" >> "$GITHUB_ENV"
+          echo "Selected simulator: $UDID"
+
+      - name: xcodebuild build
+        run: |
+          set -euo pipefail
+          LOG="$RUNNER_TEMP/aimemo-build.log"
+          if ! xcodebuild build \
+            -project AIMemo.xcodeproj \
+            -scheme AIMemo \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            > "$LOG" 2>&1; then
+            tail -n 300 "$LOG"
+            exit 1
+          fi
+          tail -n 20 "$LOG"
+
+      - name: xcodebuild test
+        run: |
+          set -euo pipefail
+          LOG="$RUNNER_TEMP/aimemo-test.log"
+          if ! xcodebuild test \
+            -project AIMemo.xcodeproj \
+            -scheme AIMemo \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO \
+            > "$LOG" 2>&1; then
+            tail -n 300 "$LOG"
+            exit 1
+          fi
+          tail -n 40 "$LOG"
+
+      - name: Upload build and test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: |
+            ${{ runner.temp }}/aimemo-build.log
+            ${{ runner.temp }}/aimemo-test.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  archive:
+    name: Unsigned IPA & Release
+    runs-on: macos-15
+    timeout-minutes: 30
+    needs: [lint, build-test]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned IPA
+        run: |
+          chmod +x 脚本/构建未签名包.sh
+          bash 脚本/构建未签名包.sh
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: App-unsigned.ipa
+          path: App-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: App-unsigned.ipa
+          generate_release_notes: true
+          fail_on_unmatched_files: true

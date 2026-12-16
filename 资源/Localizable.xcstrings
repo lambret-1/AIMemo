@@ -1,0 +1,9 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "AI备忘录" : {
+      "comment" : "应用显示名称"
+    }
+  },
+  "version" : "1.0"
+}

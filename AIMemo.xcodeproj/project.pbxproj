@@ -1,0 +1,690 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00EA168C366B112B905B768D /* AIMemoCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3479E53A2C7D17E8AA075881 /* AIMemoCoreTests.swift */; };
+		20D1EC99D4E1388C7C3B0EE7 /* 路由.swift in Sources */ = {isa = PBXBuildFile; fileRef = 735CD48CC57FD8013A6C6116 /* 路由.swift */; };
+		28B5FE691F69673C5FC03264 /* 备忘录列表页.swift in Sources */ = {isa = PBXBuildFile; fileRef = C959CF86C794362520D5CF3B /* 备忘录列表页.swift */; };
+		293257B4BEE5832E4FDD9D33 /* 资源.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 43C832081D2169AE5192ADDE /* 资源.xcassets */; };
+		2D903CB38126A98DAB11AE14 /* 日期格式化.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3315FC966CC88A1A1C6ABB69 /* 日期格式化.swift */; };
+		3AD60CA800CEC09F9F112134 /* 基础整理服务.swift in Sources */ = {isa = PBXBuildFile; fileRef = 155AF4AB13317046362E1CB2 /* 基础整理服务.swift */; };
+		3D5C001DD06AB1F013BF0E93 /* 构建配置.swift in Sources */ = {isa = PBXBuildFile; fileRef = 476D8CE96DF84660A5E2BED1 /* 构建配置.swift */; };
+		3FA42AB5B9741973EB659CE6 /* 智能整理协议.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767BFC6709F9A37238ED8B36 /* 智能整理协议.swift */; };
+		43D032D916F4B9FE2F31AED8 /* 备忘录详情页.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32AD65F1B3860F66FB85CBF1 /* 备忘录详情页.swift */; };
+		44219F8035D685E4BA2D53EB /* 备忘录卡片.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2B89C8149D69FE928E9BFA6 /* 备忘录卡片.swift */; };
+		4CBF53BDBD099ACB419E922B /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 74F93A0C4DEC97017A390D7A /* Localizable.xcstrings */; };
+		4D48653E3B96DE3415E3DD3A /* 能力检测.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBC394D7FEB1828AFFD08D8E /* 能力检测.swift */; };
+		611CB34DE45F029FF0F45CDA /* 通用组件.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F26DB9EFE911E895F7E6FA /* 通用组件.swift */; };
+		796A456D191DC2323AF40EF5 /* 备忘录列表模型.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5A67C0D7EC5C9F000086DF /* 备忘录列表模型.swift */; };
+		7E03EA0AF1585ACB69EFDBFE /* 备忘录编辑页.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF4183EC07449D0A67EDE3F /* 备忘录编辑页.swift */; };
+		81DF1419949CE6826017BBC1 /* 备忘录仓库.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14734CCCDC856F1D7FAB9601 /* 备忘录仓库.swift */; };
+		85CADA4F97AE5B7B4045B60E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 795FA6BB01F084352F9C99C4 /* PrivacyInfo.xcprivacy */; };
+		91B5C78E4609D4C63A6B5F6C /* 附件.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A800528618B17B67BEBA1B6 /* 附件.swift */; };
+		96C958521D52F46779A89B02 /* 备忘录.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8616C07DE98B5CF6C497C4 /* 备忘录.swift */; };
+		AF9B4483B5F1A74FACE5CA06 /* 备忘录编辑模型.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14682C64A5EA99E64F5BE5A9 /* 备忘录编辑模型.swift */; };
+		B00093DA25DE7620ED5D7CF2 /* 本地同步服务.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2FFB5E75304AE180B3BF0A /* 本地同步服务.swift */; };
+		B12A23E2FA01BEEC0F2D548D /* 标签.swift in Sources */ = {isa = PBXBuildFile; fileRef = B192EAA13496444F402BE6B0 /* 标签.swift */; };
+		C313C6BBF7F0354B1A3E2E95 /* 设计令牌.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA724C2C332D2DD2ED0B6BA /* 设计令牌.swift */; };
+		CF837B749BB2F8D66B086BC0 /* 待办事项.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25BFDA14D47EC1E3802F631 /* 待办事项.swift */; };
+		CFDF60B3359AC9CC938C7EBB /* 数据容器.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9A602C7397027C607EE5B0 /* 数据容器.swift */; };
+		D09BE0544EFE5A6A30787C0B /* 同步协议.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4C558B7BFBFFE2D2CBF50E /* 同步协议.swift */; };
+		D2CB85EB7EF39988B0C28405 /* 应用入口.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695DA8A5B3E6148675F16C07 /* 应用入口.swift */; };
+		E945E3E3979E67859266549A /* 依赖容器.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB33B60987D94EA43A5148D4 /* 依赖容器.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9B48DAF74DF7774CAF1949A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98BE9A71F9CFD9DCD5E216D5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F11E41DC9FEEE69AE2C33E5C;
+			remoteInfo = AIMemo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		14682C64A5EA99E64F5BE5A9 /* 备忘录编辑模型.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录编辑模型.swift"; path = "备忘录编辑模型.swift"; sourceTree = "<group>"; };
+		14734CCCDC856F1D7FAB9601 /* 备忘录仓库.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录仓库.swift"; path = "备忘录仓库.swift"; sourceTree = "<group>"; };
+		155AF4AB13317046362E1CB2 /* 基础整理服务.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "基础整理服务.swift"; path = "基础整理服务.swift"; sourceTree = "<group>"; };
+		1D4C558B7BFBFFE2D2CBF50E /* 同步协议.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "同步协议.swift"; path = "同步协议.swift"; sourceTree = "<group>"; };
+		2BA724C2C332D2DD2ED0B6BA /* 设计令牌.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "设计令牌.swift"; path = "设计令牌.swift"; sourceTree = "<group>"; };
+		32AD65F1B3860F66FB85CBF1 /* 备忘录详情页.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录详情页.swift"; path = "备忘录详情页.swift"; sourceTree = "<group>"; };
+		3315FC966CC88A1A1C6ABB69 /* 日期格式化.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "日期格式化.swift"; path = "日期格式化.swift"; sourceTree = "<group>"; };
+		3479E53A2C7D17E8AA075881 /* AIMemoCoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AIMemoCoreTests.swift; path = AIMemoCoreTests.swift; sourceTree = "<group>"; };
+		35919EA4E53E2EE4D91DE434 /* AIMemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AIMemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A2FFB5E75304AE180B3BF0A /* 本地同步服务.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "本地同步服务.swift"; path = "本地同步服务.swift"; sourceTree = "<group>"; };
+		43C832081D2169AE5192ADDE /* 资源.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = "资源.xcassets"; path = "资源.xcassets"; sourceTree = "<group>"; };
+		476D8CE96DF84660A5E2BED1 /* 构建配置.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "构建配置.swift"; path = "构建配置.swift"; sourceTree = "<group>"; };
+		4D9A602C7397027C607EE5B0 /* 数据容器.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "数据容器.swift"; path = "数据容器.swift"; sourceTree = "<group>"; };
+		4EA0121D78050F7527264E8B /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
+		5B5A67C0D7EC5C9F000086DF /* 备忘录列表模型.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录列表模型.swift"; path = "备忘录列表模型.swift"; sourceTree = "<group>"; };
+		695DA8A5B3E6148675F16C07 /* 应用入口.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "应用入口.swift"; path = "应用入口.swift"; sourceTree = "<group>"; };
+		735CD48CC57FD8013A6C6116 /* 路由.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "路由.swift"; path = "路由.swift"; sourceTree = "<group>"; };
+		74F93A0C4DEC97017A390D7A /* Localizable.xcstrings */ = {isa = PBXFileReference; includeInIndex = 1; name = Localizable.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		767BFC6709F9A37238ED8B36 /* 智能整理协议.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "智能整理协议.swift"; path = "智能整理协议.swift"; sourceTree = "<group>"; };
+		795FA6BB01F084352F9C99C4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		7F3C29D6B08FD949B415889A /* AIMemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AIMemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		99F26DB9EFE911E895F7E6FA /* 通用组件.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "通用组件.swift"; path = "通用组件.swift"; sourceTree = "<group>"; };
+		9A800528618B17B67BEBA1B6 /* 附件.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "附件.swift"; path = "附件.swift"; sourceTree = "<group>"; };
+		B192EAA13496444F402BE6B0 /* 标签.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "标签.swift"; path = "标签.swift"; sourceTree = "<group>"; };
+		C959CF86C794362520D5CF3B /* 备忘录列表页.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录列表页.swift"; path = "备忘录列表页.swift"; sourceTree = "<group>"; };
+		CA8616C07DE98B5CF6C497C4 /* 备忘录.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录.swift"; path = "备忘录.swift"; sourceTree = "<group>"; };
+		D25BFDA14D47EC1E3802F631 /* 待办事项.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "待办事项.swift"; path = "待办事项.swift"; sourceTree = "<group>"; };
+		DBC394D7FEB1828AFFD08D8E /* 能力检测.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "能力检测.swift"; path = "能力检测.swift"; sourceTree = "<group>"; };
+		DCF4183EC07449D0A67EDE3F /* 备忘录编辑页.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录编辑页.swift"; path = "备忘录编辑页.swift"; sourceTree = "<group>"; };
+		E2B89C8149D69FE928E9BFA6 /* 备忘录卡片.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "备忘录卡片.swift"; path = "备忘录卡片.swift"; sourceTree = "<group>"; };
+		FB33B60987D94EA43A5148D4 /* 依赖容器.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "依赖容器.swift"; path = "依赖容器.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9AC80D814E9073C58278F62C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE8FA95918C664470C85298A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0D45AD32DBBC9D953B7C98EE /* 智能整理 */ = {
+			isa = PBXGroup;
+			children = (
+				767BFC6709F9A37238ED8B36 /* 智能整理协议.swift */,
+				155AF4AB13317046362E1CB2 /* 基础整理服务.swift */,
+				DBC394D7FEB1828AFFD08D8E /* 能力检测.swift */,
+			);
+			name = "智能整理";
+			path = "智能整理";
+			sourceTree = "<group>";
+		};
+		10924B19839365A950BF58A0 /* 单元测试 */ = {
+			isa = PBXGroup;
+			children = (
+				3479E53A2C7D17E8AA075881 /* AIMemoCoreTests.swift */,
+			);
+			name = "单元测试";
+			path = "单元测试";
+			sourceTree = "<group>";
+		};
+		16D9C3017D80F46E9DE68DFA /* 云同步 */ = {
+			isa = PBXGroup;
+			children = (
+				1D4C558B7BFBFFE2D2CBF50E /* 同步协议.swift */,
+				3A2FFB5E75304AE180B3BF0A /* 本地同步服务.swift */,
+			);
+			name = "云同步";
+			path = "云同步";
+			sourceTree = "<group>";
+		};
+		2E9F882CFE82925F3D9D4F7D /* 数据模型 */ = {
+			isa = PBXGroup;
+			children = (
+				CA8616C07DE98B5CF6C497C4 /* 备忘录.swift */,
+				D25BFDA14D47EC1E3802F631 /* 待办事项.swift */,
+				B192EAA13496444F402BE6B0 /* 标签.swift */,
+				9A800528618B17B67BEBA1B6 /* 附件.swift */,
+			);
+			name = "数据模型";
+			path = "数据模型";
+			sourceTree = "<group>";
+		};
+		57559F4A89DA8848C2027A3B /* 备忘录列表 */ = {
+			isa = PBXGroup;
+			children = (
+				5B5A67C0D7EC5C9F000086DF /* 备忘录列表模型.swift */,
+				C959CF86C794362520D5CF3B /* 备忘录列表页.swift */,
+				E2B89C8149D69FE928E9BFA6 /* 备忘录卡片.swift */,
+			);
+			name = "备忘录列表";
+			path = "备忘录列表";
+			sourceTree = "<group>";
+		};
+		5A6F30850AD229A3BE148686 /* 数据存储 */ = {
+			isa = PBXGroup;
+			children = (
+				4D9A602C7397027C607EE5B0 /* 数据容器.swift */,
+				14734CCCDC856F1D7FAB9601 /* 备忘录仓库.swift */,
+			);
+			name = "数据存储";
+			path = "数据存储";
+			sourceTree = "<group>";
+		};
+		62232DE1E4A9ED91A52D68FE /* 备忘录详情 */ = {
+			isa = PBXGroup;
+			children = (
+				32AD65F1B3860F66FB85CBF1 /* 备忘录详情页.swift */,
+			);
+			name = "备忘录详情";
+			path = "备忘录详情";
+			sourceTree = "<group>";
+		};
+		6C5E7F96D51CDD950B444FCB /* 备忘录编辑 */ = {
+			isa = PBXGroup;
+			children = (
+				14682C64A5EA99E64F5BE5A9 /* 备忘录编辑模型.swift */,
+				DCF4183EC07449D0A67EDE3F /* 备忘录编辑页.swift */,
+			);
+			name = "备忘录编辑";
+			path = "备忘录编辑";
+			sourceTree = "<group>";
+		};
+		7676B01E71C071B636E2E479 /* 应用源码 */ = {
+			isa = PBXGroup;
+			children = (
+				476D8CE96DF84660A5E2BED1 /* 构建配置.swift */,
+				735CD48CC57FD8013A6C6116 /* 路由.swift */,
+				FB33B60987D94EA43A5148D4 /* 依赖容器.swift */,
+				695DA8A5B3E6148675F16C07 /* 应用入口.swift */,
+			);
+			name = "应用源码";
+			path = "应用源码";
+			sourceTree = "<group>";
+		};
+		97D3BEB78148D6BE2CA4478A /* 设计系统 */ = {
+			isa = PBXGroup;
+			children = (
+				2BA724C2C332D2DD2ED0B6BA /* 设计令牌.swift */,
+				99F26DB9EFE911E895F7E6FA /* 通用组件.swift */,
+			);
+			name = "设计系统";
+			path = "设计系统";
+			sourceTree = "<group>";
+		};
+		A349FC01E1B998585BC4F43D /* 核心 */ = {
+			isa = PBXGroup;
+			children = (
+				2E9F882CFE82925F3D9D4F7D /* 数据模型 */,
+				97D3BEB78148D6BE2CA4478A /* 设计系统 */,
+				5A6F30850AD229A3BE148686 /* 数据存储 */,
+				16D9C3017D80F46E9DE68DFA /* 云同步 */,
+				0D45AD32DBBC9D953B7C98EE /* 智能整理 */,
+				FDAC4900D9FB4694C13E36D2 /* 工具 */,
+			);
+			name = "核心";
+			path = "核心";
+			sourceTree = "<group>";
+		};
+		A90B342851AFA6A5DAFC7E61 = {
+			isa = PBXGroup;
+			children = (
+				CEF7F377001D4A6B37FAEEB3 /* Products */,
+				EDFCDD22F627599978B18F3A /* Frameworks */,
+				A349FC01E1B998585BC4F43D /* 核心 */,
+				7676B01E71C071B636E2E479 /* 应用源码 */,
+				DBE18F7990CDBF92FDB5727B /* 功能 */,
+				CDAA7BED9E871FBE5515CA84 /* 测试 */,
+				F4E8FBA32FBCA4428B8CEE10 /* 资源 */,
+			);
+			sourceTree = "<group>";
+		};
+		CDAA7BED9E871FBE5515CA84 /* 测试 */ = {
+			isa = PBXGroup;
+			children = (
+				10924B19839365A950BF58A0 /* 单元测试 */,
+			);
+			name = "测试";
+			path = "测试";
+			sourceTree = "<group>";
+		};
+		CEF7F377001D4A6B37FAEEB3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				35919EA4E53E2EE4D91DE434 /* AIMemo.app */,
+				7F3C29D6B08FD949B415889A /* AIMemoTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DBE18F7990CDBF92FDB5727B /* 功能 */ = {
+			isa = PBXGroup;
+			children = (
+				57559F4A89DA8848C2027A3B /* 备忘录列表 */,
+				6C5E7F96D51CDD950B444FCB /* 备忘录编辑 */,
+				62232DE1E4A9ED91A52D68FE /* 备忘录详情 */,
+			);
+			name = "功能";
+			path = "功能";
+			sourceTree = "<group>";
+		};
+		EDFCDD22F627599978B18F3A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		F4E8FBA32FBCA4428B8CEE10 /* 资源 */ = {
+			isa = PBXGroup;
+			children = (
+				43C832081D2169AE5192ADDE /* 资源.xcassets */,
+				74F93A0C4DEC97017A390D7A /* Localizable.xcstrings */,
+				795FA6BB01F084352F9C99C4 /* PrivacyInfo.xcprivacy */,
+				4EA0121D78050F7527264E8B /* Info.plist */,
+			);
+			name = "资源";
+			path = "资源";
+			sourceTree = "<group>";
+		};
+		FDAC4900D9FB4694C13E36D2 /* 工具 */ = {
+			isa = PBXGroup;
+			children = (
+				3315FC966CC88A1A1C6ABB69 /* 日期格式化.swift */,
+			);
+			name = "工具";
+			path = "工具";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		33016080D3FBCE3AF58F3F9D /* AIMemoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF73567A198392F7C27FFBBF /* Build configuration list for PBXNativeTarget "AIMemoTests" */;
+			buildPhases = (
+				12DD28D3A9AE567F22CD2633 /* Sources */,
+				9AC80D814E9073C58278F62C /* Frameworks */,
+				09AF85CEF567688EAA3D24F7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3C1E27BDA6151ECC4B5B81F5 /* PBXTargetDependency */,
+			);
+			name = AIMemoTests;
+			productName = AIMemoTests;
+			productReference = 7F3C29D6B08FD949B415889A /* AIMemoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F11E41DC9FEEE69AE2C33E5C /* AIMemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8DFC86031A52114740F97B09 /* Build configuration list for PBXNativeTarget "AIMemo" */;
+			buildPhases = (
+				F431BBDF5D763D34A06B83AE /* Sources */,
+				AE8FA95918C664470C85298A /* Frameworks */,
+				F3DDDECF796C91D28818495A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AIMemo;
+			productName = AIMemo;
+			productReference = 35919EA4E53E2EE4D91DE434 /* AIMemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98BE9A71F9CFD9DCD5E216D5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				ORGANIZATIONNAME = lambret;
+				TargetAttributes = {
+					33016080D3FBCE3AF58F3F9D = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = F11E41DC9FEEE69AE2C33E5C;
+					};
+					F11E41DC9FEEE69AE2C33E5C = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 2D1CF5664F6B930239CF4571 /* Build configuration list for PBXProject "AIMemo" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A90B342851AFA6A5DAFC7E61;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = CEF7F377001D4A6B37FAEEB3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F11E41DC9FEEE69AE2C33E5C /* AIMemo */,
+				33016080D3FBCE3AF58F3F9D /* AIMemoTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		09AF85CEF567688EAA3D24F7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3DDDECF796C91D28818495A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				293257B4BEE5832E4FDD9D33 /* 资源.xcassets in Resources */,
+				4CBF53BDBD099ACB419E922B /* Localizable.xcstrings in Resources */,
+				85CADA4F97AE5B7B4045B60E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		12DD28D3A9AE567F22CD2633 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00EA168C366B112B905B768D /* AIMemoCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F431BBDF5D763D34A06B83AE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96C958521D52F46779A89B02 /* 备忘录.swift in Sources */,
+				CF837B749BB2F8D66B086BC0 /* 待办事项.swift in Sources */,
+				B12A23E2FA01BEEC0F2D548D /* 标签.swift in Sources */,
+				91B5C78E4609D4C63A6B5F6C /* 附件.swift in Sources */,
+				C313C6BBF7F0354B1A3E2E95 /* 设计令牌.swift in Sources */,
+				611CB34DE45F029FF0F45CDA /* 通用组件.swift in Sources */,
+				CFDF60B3359AC9CC938C7EBB /* 数据容器.swift in Sources */,
+				81DF1419949CE6826017BBC1 /* 备忘录仓库.swift in Sources */,
+				D09BE0544EFE5A6A30787C0B /* 同步协议.swift in Sources */,
+				B00093DA25DE7620ED5D7CF2 /* 本地同步服务.swift in Sources */,
+				3FA42AB5B9741973EB659CE6 /* 智能整理协议.swift in Sources */,
+				3AD60CA800CEC09F9F112134 /* 基础整理服务.swift in Sources */,
+				4D48653E3B96DE3415E3DD3A /* 能力检测.swift in Sources */,
+				2D903CB38126A98DAB11AE14 /* 日期格式化.swift in Sources */,
+				3D5C001DD06AB1F013BF0E93 /* 构建配置.swift in Sources */,
+				20D1EC99D4E1388C7C3B0EE7 /* 路由.swift in Sources */,
+				E945E3E3979E67859266549A /* 依赖容器.swift in Sources */,
+				D2CB85EB7EF39988B0C28405 /* 应用入口.swift in Sources */,
+				796A456D191DC2323AF40EF5 /* 备忘录列表模型.swift in Sources */,
+				28B5FE691F69673C5FC03264 /* 备忘录列表页.swift in Sources */,
+				44219F8035D685E4BA2D53EB /* 备忘录卡片.swift in Sources */,
+				AF9B4483B5F1A74FACE5CA06 /* 备忘录编辑模型.swift in Sources */,
+				7E03EA0AF1585ACB69EFDBFE /* 备忘录编辑页.swift in Sources */,
+				43D032D916F4B9FE2F31AED8 /* 备忘录详情页.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3C1E27BDA6151ECC4B5B81F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = AIMemo;
+			target = F11E41DC9FEEE69AE2C33E5C /* AIMemo */;
+			targetProxy = 9B48DAF74DF7774CAF1949A1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		091620B771586DF6113459A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "资源/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lambret.AIMemo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AE9660ECC62E95751E639FFD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lambret.AIMemoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AIMemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AIMemo";
+			};
+			name = Debug;
+		};
+		BEC822C1CB805CEC38EC9822 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lambret.AIMemoTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AIMemo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AIMemo";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CF0A100FE95AF7F222489ED5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "资源/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lambret.AIMemo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E26925F272F337D51A71CD8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F532EDD9509859D16E726A22 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2D1CF5664F6B930239CF4571 /* Build configuration list for PBXProject "AIMemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E26925F272F337D51A71CD8C /* Debug */,
+				F532EDD9509859D16E726A22 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8DFC86031A52114740F97B09 /* Build configuration list for PBXNativeTarget "AIMemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CF0A100FE95AF7F222489ED5 /* Release */,
+				091620B771586DF6113459A1 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CF73567A198392F7C27FFBBF /* Build configuration list for PBXNativeTarget "AIMemoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BEC822C1CB805CEC38EC9822 /* Release */,
+				AE9660ECC62E95751E639FFD /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98BE9A71F9CFD9DCD5E216D5 /* Project object */;
+}
