@@ -102,16 +102,23 @@ jobs:
             echo "No pre-created compatible simulator; creating one from available iOS runtime."
             xcrun simctl list runtimes -j > "$RUNNER_TEMP/runtimes.json"
             xcrun simctl list devicetypes -j > "$RUNNER_TEMP/devicetypes.json"
-            RUNTIME_ID=$(python3 - "$RUNNER_TEMP/runtimes.json" <<'PY'
+            SDK_VERSION=$(xcrun --sdk iphonesimulator --show-sdk-version)
+            RUNTIME_ID=$(python3 - "$RUNNER_TEMP/runtimes.json" "$SDK_VERSION" <<'PY'
           import json, sys
           data = json.load(open(sys.argv[1], encoding="utf-8"))
+          sdk_major = sys.argv[2].split(".")[0]
           candidates = [r for r in data.get("runtimes", []) if r.get("isAvailable") and "iOS" in r.get("identifier", "")]
           if not candidates:
               raise SystemExit("No available iOS simulator runtime installed on runner")
           def version_key(item):
               return tuple(int(part) for part in item.get("version", "0").split(".") if part.isdigit())
-          candidates.sort(key=version_key, reverse=True)
-          print(candidates[0]["identifier"])
+          matching = [r for r in candidates if r.get("version", "").split(".")[0] == sdk_major]
+          if matching:
+              matching.sort(key=version_key, reverse=True)
+              print(matching[0]["identifier"])
+          else:
+              candidates.sort(key=version_key)
+              print(candidates[0]["identifier"])
           PY
           )
             DEVICE_TYPE_ID=$(python3 - "$RUNNER_TEMP/runtimes.json" "$RUNNER_TEMP/devicetypes.json" "$RUNTIME_ID" <<'PY'
