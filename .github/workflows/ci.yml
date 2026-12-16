@@ -71,7 +71,7 @@ jobs:
           swiftlint version
 
       - name: SwiftLint
-        run: swiftlint lint --no-cache --reporter github-logger
+        run: swiftlint lint --no-cache --reporter github-actions-logging
 
   build-test:
     name: Simulator Build & Unit Tests

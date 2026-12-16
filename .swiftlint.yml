@@ -27,7 +27,3 @@ excluded:
   - DerivedData
   - build
   - .build
-line_length:
-  warning: 160
-  error: 220
-  ignores_comments: true
