@@ -18,10 +18,15 @@ CORE_FILES = [
   '核心/数据存储/备忘录仓库.swift',
   '核心/云同步/同步协议.swift',
   '核心/云同步/本地同步服务.swift',
+  '核心/云同步/云同步服务.swift',
+  '核心/云同步/同步监视器.swift',
+  '核心/工具/日期格式化.swift',
+  '核心/工具/日志.swift',
   '核心/智能整理/智能整理协议.swift',
   '核心/智能整理/基础整理服务.swift',
+  '核心/智能整理/系统模型整理服务.swift',
+  '核心/智能整理/语音转写服务.swift',
   '核心/智能整理/能力检测.swift',
-  '核心/工具/日期格式化.swift',
   '应用源码/构建配置.swift',
   '应用源码/路由.swift',
   '应用源码/依赖容器.swift',
@@ -29,13 +34,24 @@ CORE_FILES = [
   '功能/备忘录列表/备忘录列表模型.swift',
   '功能/备忘录列表/备忘录列表页.swift',
   '功能/备忘录列表/备忘录卡片.swift',
+  '功能/备忘录列表/同步状态视图.swift',
   '功能/备忘录编辑/备忘录编辑模型.swift',
   '功能/备忘录编辑/备忘录编辑页.swift',
-  '功能/备忘录详情/备忘录详情页.swift'
+  '功能/备忘录编辑/语音录音视图.swift',
+  '功能/备忘录详情/备忘录详情模型.swift',
+  '功能/备忘录详情/备忘录详情页.swift',
+  '功能/搜索/搜索模型.swift',
+  '功能/搜索/搜索页.swift',
+  '功能/设置/设置模型.swift',
+  '功能/设置/设置页.swift'
 ].freeze
 
 TEST_FILES = [
   '测试/单元测试/AIMemoCoreTests.swift'
+].freeze
+
+UI_TEST_FILES = [
+  '测试/界面测试/AIMemoUITests.swift'
 ].freeze
 
 RESOURCE_FILES = [
@@ -81,16 +97,23 @@ end
 
 app_target = project.new_target(:application, 'AIMemo', :ios, '17.0')
 test_target = project.new_target(:unit_test_bundle, 'AIMemoTests', :ios, '17.0')
+ui_test_target = project.new_target(:ui_test_bundle, 'AIMemoUITests', :ios, '17.0')
 test_target.add_dependency(app_target)
+ui_test_target.add_dependency(app_target)
 
 # Swift auto-links system frameworks through imports; avoid pinning a local SDK path in the project.
 app_target.frameworks_build_phase.clear_build_files
 test_target.frameworks_build_phase.clear_build_files
+ui_test_target.frameworks_build_phase.clear_build_files
 project.frameworks_group.clear
 
 project.root_object.attributes['TargetAttributes'] = {
   app_target.uuid => { 'CreatedOnToolsVersion' => '16.0' },
   test_target.uuid => {
+    'CreatedOnToolsVersion' => '16.0',
+    'TestTargetID' => app_target.uuid
+  },
+  ui_test_target.uuid => {
     'CreatedOnToolsVersion' => '16.0',
     'TestTargetID' => app_target.uuid
   }
@@ -134,6 +157,21 @@ test_target.build_configurations.each do |config|
   )
 end
 
+ui_test_target.build_configurations.each do |config|
+  config.build_settings.merge!(
+    'PRODUCT_BUNDLE_IDENTIFIER' => 'com.lambret.AIMemoUITests',
+    'PRODUCT_NAME' => '$(TARGET_NAME)',
+    'GENERATE_INFOPLIST_FILE' => 'YES',
+    'TARGETED_DEVICE_FAMILY' => '1,2',
+    'IPHONEOS_DEPLOYMENT_TARGET' => '17.0',
+    'SWIFT_VERSION' => '5.0',
+    'CODE_SIGN_STYLE' => 'Automatic',
+    'DEVELOPMENT_TEAM' => '',
+    'SWIFT_STRICT_CONCURRENCY' => 'minimal',
+    'TEST_TARGET_NAME' => 'AIMemo'
+  )
+end
+
 CORE_FILES.each do |relative_path|
   absolute_path = File.join(ROOT, relative_path)
   raise "Missing core file: #{relative_path}" unless File.file?(absolute_path)
@@ -144,14 +182,19 @@ CORE_FILES.each do |relative_path|
   app_target.source_build_phase.add_file_reference(ref)
 end
 
-TEST_FILES.each do |relative_path|
-  absolute_path = File.join(ROOT, relative_path)
-  raise "Missing test file: #{relative_path}" unless File.file?(absolute_path)
+{
+  test_target => TEST_FILES,
+  ui_test_target => UI_TEST_FILES
+}.each do |target, files|
+  files.each do |relative_path|
+    absolute_path = File.join(ROOT, relative_path)
+    raise "Missing test file: #{relative_path}" unless File.file?(absolute_path)
 
-  group = ensure_group(project, File.dirname(relative_path))
-  ref = group.new_reference(File.basename(relative_path))
-  ref.name = File.basename(relative_path)
-  test_target.source_build_phase.add_file_reference(ref)
+    group = ensure_group(project, File.dirname(relative_path))
+    ref = group.new_reference(File.basename(relative_path))
+    ref.name = File.basename(relative_path)
+    target.source_build_phase.add_file_reference(ref)
+  end
 end
 
 RESOURCE_FILES.each do |relative_path|
@@ -173,8 +216,9 @@ project.save
 scheme = Xcodeproj::XCScheme.new
 scheme.add_build_target(app_target)
 scheme.add_test_target(test_target)
+scheme.add_test_target(ui_test_target)
 scheme.set_launch_target(app_target)
 scheme.test_action.code_coverage_enabled = true
 scheme.save_as(PROJECT_PATH, 'AIMemo', true)
 
-puts "Generated #{PROJECT_PATH} with #{CORE_FILES.count} app sources, #{TEST_FILES.count} test sources, #{RESOURCE_FILES.count} resources."
+puts "Generated #{PROJECT_PATH} with #{CORE_FILES.count} app sources, #{TEST_FILES.count} unit test sources, #{UI_TEST_FILES.count} UI test sources, #{RESOURCE_FILES.count} resources."

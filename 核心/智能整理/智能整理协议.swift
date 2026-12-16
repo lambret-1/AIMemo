@@ -1,7 +1,8 @@
 import Foundation
 
-/// 智能整理能力档位：本版本不依赖端侧大模型，稳定降级为本地规则整理。
+/// 智能整理能力档位：系统模型优先，不可用时降级为本地规则整理。
 enum AIOrganizeMode: String, CaseIterable, Identifiable, Equatable, Sendable {
+    case systemModel
     case ruleBased
     case unavailable
 
@@ -9,6 +10,8 @@ enum AIOrganizeMode: String, CaseIterable, Identifiable, Equatable, Sendable {
 
     var title: String {
         switch self {
+        case .systemModel:
+            return "系统模型整理"
         case .ruleBased:
             return "本地规则整理"
         case .unavailable:
@@ -18,6 +21,8 @@ enum AIOrganizeMode: String, CaseIterable, Identifiable, Equatable, Sendable {
 
     var description: String {
         switch self {
+        case .systemModel:
+            return "使用 iOS 26+ Foundation Models 端侧系统模型整理"
         case .ruleBased:
             return "当前使用本地规则整理，无需网络与额外权限"
         case .unavailable:

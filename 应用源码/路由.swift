@@ -30,3 +30,37 @@ enum AppRoute: Hashable, Identifiable {
         }
     }
 }
+
+/// 根 TabView 的三个顶级标签页。
+enum AppTab: String, CaseIterable, Hashable, Identifiable, Sendable {
+    case memos
+    case search
+    case settings
+
+    /// 标签唯一标识，取原始值。
+    var id: String { rawValue }
+
+    /// 标签显示标题。
+    var title: String {
+        switch self {
+        case .memos:
+            return "备忘录"
+        case .search:
+            return "搜索"
+        case .settings:
+            return "设置"
+        }
+    }
+
+    /// 标签 SF Symbol 名称。
+    var systemImageName: String {
+        switch self {
+        case .memos:
+            return "note.text"
+        case .search:
+            return "magnifyingglass"
+        case .settings:
+            return "gearshape"
+        }
+    }
+}

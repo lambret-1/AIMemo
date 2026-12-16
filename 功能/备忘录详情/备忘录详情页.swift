@@ -1,18 +1,17 @@
 import SwiftUI
 import Foundation
 
-/// 独立全屏备忘录详情页：展示标题、元信息、标签、正文、待办与附件，可进入编辑。
+/// 独立全屏备忘录详情页：展示标题、元信息、标签、正文、待办与附件，可进入编辑或删除。
 /// 返回时同时通知 onClose 与 dismiss，避免列表未刷新的死页面。
 struct MemoDetailPage: View {
-    private let dependencies: AppDependencies
-    private let memoID: UUID
-    private let onClose: () -> Void
+    let dependencies: AppDependencies
+    let memoID: UUID
+    let onClose: () -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var memo: Memo?
-    @State private var isLoading: Bool = false
-    @State private var errorMessage: String?
-    @State private var isShowingEditor: Bool = false
+    @State private var model: MemoDetailViewModel
+    @State private var isShowingTagInput = false
+    @State private var newTagName = ""
 
     private let byteFormatter: ByteCountFormatter = {
         let formatter = ByteCountFormatter()
@@ -26,6 +25,10 @@ struct MemoDetailPage: View {
         self.dependencies = dependencies
         self.memoID = memoID
         self.onClose = onClose
+        _model = State(initialValue: MemoDetailViewModel(
+            repository: dependencies.repository,
+            memoID: memoID
+        ))
     }
 
     var body: some View {
@@ -49,37 +52,51 @@ struct MemoDetailPage: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        isShowingEditor = true
+                        model.isShowingEditor = true
                     } label: {
                         Image(systemName: "pencil")
                     }
                     .accessibilityLabel("编辑备忘录")
+                    .disabled(!model.canEdit)
                 }
             }
             .edgeSwipeBack {
                 close()
             }
             .task {
-                load()
+                model.load()
             }
             .alert("操作失败",
                    isPresented: Binding(
-                    get: { memo != nil && errorMessage != nil },
+                    get: { model.memo != nil && model.errorMessage != nil },
                     set: { presented in
                         if !presented {
-                            errorMessage = nil
+                            model.clearError()
                         }
                     }
                    )) {
                 Button("好", role: .cancel) {
-                    errorMessage = nil
+                    model.clearError()
                 }
             } message: {
-                Text(errorMessage ?? "未知错误")
+                Text(model.errorMessage ?? "未知错误")
             }
-            .fullScreenCover(isPresented: $isShowingEditor) {
+            .alert("添加标签", isPresented: $isShowingTagInput) {
+                TextField("标签名称", text: $newTagName)
+                Button("取消", role: .cancel) {
+                    newTagName = ""
+                }
+                Button("添加") {
+                    let name = newTagName
+                    newTagName = ""
+                    Task { await model.attachTag(named: name) }
+                }
+            } message: {
+                Text("输入新标签名称，自动去除前导 #。")
+            }
+            .fullScreenCover(isPresented: $model.isShowingEditor) {
                 MemoEditorPage(dependencies: dependencies, memoID: memoID) { _ in
-                    load()
+                    model.load()
                 }
             }
         }
@@ -87,14 +104,19 @@ struct MemoDetailPage: View {
 
     @ViewBuilder
     private var content: some View {
-        if isLoading {
+        if model.isLoading {
             LoadingStateView(message: "正在加载备忘录…")
-        } else if let memo {
+        } else if model.isNotFound {
+            ErrorStateView(
+                message: model.errorMessage ?? "未找到该备忘录",
+                retry: { model.load() }
+            )
+        } else if let memo = model.memo {
             detailContent(memo)
         } else {
             ErrorStateView(
-                message: errorMessage ?? "加载失败",
-                retry: { load() }
+                message: model.errorMessage ?? "加载失败",
+                retry: { model.load() }
             )
         }
     }
@@ -106,10 +128,11 @@ struct MemoDetailPage: View {
                     .font(DesignTokens.Typography.title)
                     .foregroundColor(DesignTokens.Colors.textPrimary)
                 metaRow(memo)
-                tagRow(memo)
+                tagSection(memo)
                 contentSection(memo)
                 todoSection(memo)
                 attachmentSection(memo)
+                deleteButton
             }
             .padding(.horizontal, DesignTokens.Layout.pagePadding)
             .padding(.vertical, DesignTokens.Spacing.md)
@@ -125,13 +148,41 @@ struct MemoDetailPage: View {
         .foregroundColor(DesignTokens.Colors.textSecondary)
     }
 
-    @ViewBuilder
-    private func tagRow(_ memo: Memo) -> some View {
-        if !memo.sortedTags.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: DesignTokens.Spacing.xs) {
-                    ForEach(memo.sortedTags, id: \.id) { tag in
-                        TagChip(name: tag.name, colorHex: tag.colorHex)
+    private func tagSection(_ memo: Memo) -> some View {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
+            HStack {
+                Text("标签")
+                    .font(DesignTokens.Typography.headline)
+                    .foregroundColor(DesignTokens.Colors.textPrimary)
+                Spacer()
+                Button {
+                    isShowingTagInput = true
+                } label: {
+                    HStack(spacing: DesignTokens.Spacing.xxs) {
+                        Image(systemName: "plus")
+                        Text("添加标签")
+                    }
+                }
+                .buttonStyle(.bordered)
+                .disabled(!model.canEdit)
+            }
+            if memo.sortedTags.isEmpty {
+                Text("暂无标签")
+                    .font(DesignTokens.Typography.subheadline)
+                    .foregroundColor(DesignTokens.Colors.textTertiary)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: DesignTokens.Spacing.xs) {
+                        ForEach(memo.sortedTags, id: \.id) { tag in
+                            TagChip(name: tag.name, colorHex: tag.colorHex)
+                                .contextMenu {
+                                    Button(role: .destructive) {
+                                        Task { await model.removeTag(tag) }
+                                    } label: {
+                                        Label("移除标签", systemImage: "tag.slash")
+                                    }
+                                }
+                        }
                     }
                 }
             }
@@ -182,7 +233,7 @@ struct MemoDetailPage: View {
 
     private func todoButton(for todo: TodoItem) -> some View {
         Button {
-            Task { await toggleTodo(todo) }
+            Task { await model.toggleTodo(todo) }
         } label: {
             HStack(spacing: DesignTokens.Spacing.xs) {
                 Image(systemName: todo.isCompleted ? "checkmark.circle.fill" : "circle")
@@ -227,30 +278,19 @@ struct MemoDetailPage: View {
         }
     }
 
-    private func load() {
-        isLoading = true
-        defer { isLoading = false }
-        do {
-            if let fetched = try dependencies.repository.fetchMemo(id: memoID) {
-                memo = fetched
-                errorMessage = nil
-            } else {
-                memo = nil
-                errorMessage = "未找到该备忘录，可能已被删除"
+    private var deleteButton: some View {
+        Button(role: .destructive) {
+            Task {
+                if await model.deleteMemo() {
+                    close()
+                }
             }
-        } catch {
-            memo = nil
-            errorMessage = error.localizedDescription
+        } label: {
+            Text("删除备忘录")
+                .frame(minHeight: DesignTokens.Layout.minimumTapSize)
         }
-    }
-
-    private func toggleTodo(_ todo: TodoItem) async {
-        do {
-            try dependencies.repository.toggleTodo(todo)
-            load()
-        } catch {
-            errorMessage = error.localizedDescription
-        }
+        .buttonStyle(.bordered)
+        .disabled(!model.canEdit)
     }
 
     private func close() {

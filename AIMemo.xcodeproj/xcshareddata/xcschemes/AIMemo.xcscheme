@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "F11E41DC9FEEE69AE2C33E5C"
+               BlueprintIdentifier = "8784B82E3EA442E6255B5AED"
                BuildableName = "AIMemo.app"
                BlueprintName = "AIMemo"
                ReferencedContainer = "container:AIMemo.xcodeproj">
@@ -31,7 +31,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F11E41DC9FEEE69AE2C33E5C"
+            BlueprintIdentifier = "8784B82E3EA442E6255B5AED"
             BuildableName = "AIMemo.app"
             BlueprintName = "AIMemo"
             ReferencedContainer = "container:AIMemo.xcodeproj">
@@ -42,9 +42,19 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "33016080D3FBCE3AF58F3F9D"
+               BlueprintIdentifier = "BC454E50D6F13FCED6DDC74F"
                BuildableName = "AIMemoTests.xctest"
                BlueprintName = "AIMemoTests"
+               ReferencedContainer = "container:AIMemo.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BC102829B1105DFB6F8D90C6"
+               BuildableName = "AIMemoUITests.xctest"
+               BlueprintName = "AIMemoUITests"
                ReferencedContainer = "container:AIMemo.xcodeproj">
             </BuildableReference>
          </TestableReference>
@@ -64,7 +74,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F11E41DC9FEEE69AE2C33E5C"
+            BlueprintIdentifier = "8784B82E3EA442E6255B5AED"
             BuildableName = "AIMemo.app"
             BlueprintName = "AIMemo"
             ReferencedContainer = "container:AIMemo.xcodeproj">
@@ -81,7 +91,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "F11E41DC9FEEE69AE2C33E5C"
+            BlueprintIdentifier = "8784B82E3EA442E6255B5AED"
             BuildableName = "AIMemo.app"
             BlueprintName = "AIMemo"
             ReferencedContainer = "container:AIMemo.xcodeproj">

@@ -9,6 +9,7 @@ struct MemoEditorPage: View {
     private let onSaved: (UUID) -> Void
 
     @State private var model: MemoEditorViewModel
+    @State private var isShowingVoiceRecorder = false
     @Environment(\.dismiss) private var dismiss
 
     init(dependencies: AppDependencies,
@@ -72,6 +73,15 @@ struct MemoEditorPage: View {
             } message: {
                 Text(model.errorMessage ?? "未知错误")
             }
+            .fullScreenCover(isPresented: $isShowingVoiceRecorder) {
+                VoiceRecordingView(speechService: dependencies.speechService) { text in
+                    if model.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        model.content = text
+                    } else {
+                        model.content += "\n" + text
+                    }
+                }
+            }
         }
     }
 
@@ -82,6 +92,7 @@ struct MemoEditorPage: View {
                 contentField
                 capabilityRow
                 organizeButton
+                voiceRecorderButton
                 if let hint = model.organizeHint {
                     StatusBadge(text: hint, tint: DesignTokens.Colors.success)
                 }
@@ -143,6 +154,19 @@ struct MemoEditorPage: View {
         }
         .buttonStyle(PrimaryButtonStyle())
         .disabled(model.isOrganizing)
+    }
+
+    private var voiceRecorderButton: some View {
+        Button {
+            isShowingVoiceRecorder = true
+        } label: {
+            HStack(spacing: DesignTokens.Spacing.xs) {
+                Image(systemName: "mic.fill")
+                Text("语音录入")
+            }
+            .frame(minHeight: DesignTokens.Layout.minimumTapSize)
+        }
+        .buttonStyle(.bordered)
     }
 
     private var saveButton: some View {

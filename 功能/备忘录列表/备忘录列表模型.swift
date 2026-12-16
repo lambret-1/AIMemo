@@ -7,7 +7,7 @@ import SwiftData
 @MainActor
 final class MemoListViewModel {
     private let repository: MemoRepository
-    let syncService: LocalSyncService
+    let syncService: CloudSyncService
 
     var memos: [Memo]
     var searchText: String
@@ -17,7 +17,7 @@ final class MemoListViewModel {
 
     private var hasLoaded: Bool
 
-    init(repository: MemoRepository, syncService: LocalSyncService) {
+    init(repository: MemoRepository, syncService: CloudSyncService) {
         self.repository = repository
         self.syncService = syncService
         self.memos = []

@@ -24,6 +24,10 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>用于录制语音并转换为备忘录正文。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>用于将语音录音在设备端转写为文字。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

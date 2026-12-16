@@ -30,7 +30,11 @@ struct MemoListView: View {
             .searchable(text: $viewModel.searchText, prompt: "搜索标题、正文或标签")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    syncButton
+                    SyncStatusView(
+                        status: viewModel.syncService.status,
+                        style: .compact,
+                        onSync: { Task { await viewModel.refresh() } }
+                    )
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     newButton
@@ -123,29 +127,6 @@ struct MemoListView: View {
                 systemImage: "magnifyingglass"
             )
         }
-    }
-
-    private var syncButton: some View {
-        let isSyncing = viewModel.syncService.status == .syncing
-        return Button {
-            Task { await viewModel.refresh() }
-        } label: {
-            HStack(spacing: DesignTokens.Spacing.xs) {
-                StatusBadge(
-                    text: viewModel.syncService.status.title,
-                    systemImage: viewModel.syncService.status.systemImageName
-                )
-                if isSyncing {
-                    ProgressView()
-                } else {
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                }
-            }
-            .frame(minWidth: DesignTokens.Layout.minimumTapSize,
-                   minHeight: DesignTokens.Layout.minimumTapSize)
-        }
-        .disabled(isSyncing)
-        .accessibilityLabel("同步备忘录")
     }
 
     private var newButton: some View {

@@ -7,7 +7,7 @@ import SwiftData
 @MainActor
 final class MemoEditorViewModel {
     private let repository: MemoRepository
-    private let organizeService: BasicOrganizeService
+    private let organizeService: any SmartOrganizeServiceProtocol
     let memoID: UUID?
 
     var title: String
@@ -20,7 +20,7 @@ final class MemoEditorViewModel {
 
     private var hasLoaded: Bool
 
-    init(repository: MemoRepository, organizeService: BasicOrganizeService, memoID: UUID?) {
+    init(repository: MemoRepository, organizeService: any SmartOrganizeServiceProtocol, memoID: UUID?) {
         self.repository = repository
         self.organizeService = organizeService
         self.memoID = memoID
@@ -89,7 +89,7 @@ final class MemoEditorViewModel {
                 lines.append(result.tags.map { "#\($0)" }.joined(separator: " "))
             }
             content = lines.joined(separator: "\n")
-            organizeHint = "已使用本地规则整理"
+            organizeHint = "已使用\(organizeService.mode.title)整理"
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

@@ -31,36 +31,35 @@ jobs:
           from pathlib import Path
           import re, sys
           root = Path('.')
-          files = [
-              '核心/数据模型/备忘录.swift', '核心/数据模型/待办事项.swift',
-              '核心/数据模型/标签.swift', '核心/数据模型/附件.swift',
-              '核心/设计系统/设计令牌.swift', '核心/设计系统/通用组件.swift',
-              '核心/数据存储/数据容器.swift', '核心/数据存储/备忘录仓库.swift',
-              '核心/云同步/同步协议.swift', '核心/云同步/本地同步服务.swift',
-              '核心/智能整理/智能整理协议.swift', '核心/智能整理/基础整理服务.swift',
-              '核心/智能整理/能力检测.swift', '核心/工具/日期格式化.swift',
-              '应用源码/构建配置.swift', '应用源码/路由.swift',
-              '应用源码/依赖容器.swift', '应用源码/应用入口.swift',
-              '功能/备忘录列表/备忘录列表模型.swift', '功能/备忘录列表/备忘录列表页.swift',
-              '功能/备忘录列表/备忘录卡片.swift', '功能/备忘录编辑/备忘录编辑模型.swift',
-              '功能/备忘录编辑/备忘录编辑页.swift', '功能/备忘录详情/备忘录详情页.swift',
-          ]
           errors = []
-          for rel in files:
-              p = root / rel
-              if not p.exists() or p.stat().st_size == 0:
-                  errors.append(f'missing or empty: {rel}')
+          all_regular_files = []
+          swift_files = []
+          for p in sorted(root.rglob('*')):
+              if not p.is_file():
                   continue
+              rel = p.relative_to(root).as_posix()
+              if rel == '.git' or rel.startswith('.git/'):
+                  continue
+              all_regular_files.append(rel)
+              if p.stat().st_size == 0:
+                  errors.append(f'zero-byte file: {rel}')
+              if p.suffix == '.swift':
+                  swift_files.append(p)
+          if len(swift_files) < 38:
+              errors.append(f'expected at least 38 Swift files (36 app + unit + UI), found {len(swift_files)}')
+          for p in swift_files:
+              rel = p.relative_to(root).as_posix()
               text = p.read_text(encoding='utf-8')
               for pattern, name in [(r'\bTODO\b', 'TODO'), (r'\bFIXME\b', 'FIXME'),
                                     (r'fatalError\s*\(', 'fatalError'),
-                                    (r'\btry!', 'try!'), (r'\bas!', 'as!')]:
+                                    (r'\btry!', 'try!'), (r'\btry\?', 'try?'),
+                                    (r'\bas!', 'as!')]:
                   if re.search(pattern, text):
                       errors.append(f'{name} found in: {rel}')
           if errors:
               print('\n'.join(errors))
               sys.exit(1)
-          print(f'OK: {len(files)} core files non-empty, no forbidden placeholders.')
+          print(f'OK: {len(all_regular_files)} non-.git files non-empty; {len(swift_files)} Swift files clean.')
           PY
 
       - name: Install SwiftLint if needed
