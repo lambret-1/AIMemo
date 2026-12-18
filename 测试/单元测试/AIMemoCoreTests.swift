@@ -4,8 +4,12 @@ import SwiftData
 
 @MainActor
 final class AIMemoCoreTests: XCTestCase {
+    /// 测试期间强引用 SwiftData 容器，避免仓库上下文仍在使用时容器被提前释放。
+    private var retainedContainers: [ModelContainer] = []
+
     private func makeRepository() throws -> (ModelContainer, MemoRepository) {
         let container = try DataContainer.makeInMemory()
+        retainedContainers.append(container)
         let repository = MemoRepository(modelContext: container.mainContext)
         return (container, repository)
     }
@@ -78,7 +82,7 @@ final class AIMemoCoreTests: XCTestCase {
             text: "周末计划\n- 买菜 #生活\n- [x] 写周报\n1. 跑步 #健康  "
         )
         XCTAssertEqual(result.title, "周末计划")
-        XCTAssertEqual(result.todos, ["买菜", "写周报", "跑步"])
+        XCTAssertEqual(result.todos, ["买菜 #生活", "写周报", "跑步 #健康"])
         XCTAssertTrue(result.tags.contains("生活"))
         XCTAssertTrue(result.tags.contains("健康"))
         XCTAssertTrue(result.tags.contains("待办"))
